@@ -1,0 +1,67 @@
+MOD ภาษาไทย สำหรับ Moon Sweepers
+แปลไทยโดย ST01
+================================================================
+
+วิธีติดตั้ง แบบอัตโนมัติ (แนะนำ กดทีเดียวเล่นได้เลย)
+1. แตกไฟล์ทั้งโฟลเดอร์ก่อน (ห้ามรันจากในไฟล์ zip)
+2. ดับเบิลคลิก ติดตั้งอัตโนมัติ.bat
+   - หาโฟลเดอร์เกมใน Steam ให้เอง
+     (ถ้าหาไม่เจอ จะให้วางที่อยู่โฟลเดอร์เกม หรือลากโฟลเดอร์เกมมาวางบนไฟล์ .bat ก็ได้)
+   - ถ้าเกมเปิดอยู่ จะให้ปิดเกมก่อน
+   - ถ้ายังไม่มี BepInEx จะดาวน์โหลด BepInEx 6 Bleeding Edge "Unity IL2CPP win x64"
+     (6.0.0-be.791, ประมาณ 33 MB จาก builds.bepinex.dev) แล้วติดตั้งให้เอง
+     ไฟล์ที่ดาวน์โหลดจะถูกตรวจ SHA256 ก่อนติดตั้ง
+     (ไม่มีเน็ต: วางไฟล์ BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.791+b782da4.zip
+      ไว้ข้างไฟล์ .bat แล้วจะใช้ไฟล์นั้นแทน)
+   - ติดตั้ง mod ภาษาไทย แล้วเปิดเกมผ่าน Steam ให้เลย
+3. เปิดครั้งแรกหลังลง BepInEx จะช้า 1-3 นาที (มีหน้าต่างดำทำงานอยู่) ครั้งต่อไปเร็วปกติ
+
+
+วิธีติดตั้ง แบบคัดลอกเอง (ต้องมี BepInEx 6 IL2CPP ในโฟลเดอร์เกมอยู่แล้ว)
+1. ปิดเกมก่อน
+2. เปิดโฟลเดอร์ MoonSweepersThai ในโฟลเดอร์นี้
+3. คัดลอกโฟลเดอร์ BepInEx ข้างในไปวางทับในโฟลเดอร์เกม
+   D:\SteamLibrary\steamapps\common\Moon Sweepers
+   (กด "แทนที่" ถ้าถาม)
+4. ตรวจว่ามีไฟล์เหล่านี้:
+   Moon Sweepers\BepInEx\plugins\MoonSweepersThai\MoonSweepersThai.dll
+   Moon Sweepers\BepInEx\plugins\MoonSweepersThai\thai.po
+   Moon Sweepers\BepInEx\plugins\MoonSweepersThai\IntroSlides.thai.md
+   Moon Sweepers\BepInEx\plugins\MoonSweepersThai\PlayerContract.thai.md
+5. เปิดเกมจาก Steam
+
+
+เลือกภาษา
+- ถ้าภาษาของเกมตั้งเป็น "อัตโนมัติ" mod จะเปลี่ยนเป็นไทยให้เอง
+- ถ้ายังเป็นภาษาอื่น: ตั้งค่า > ภาษา > ไทย (ปุ่มสุดท้าย ธงไทย)
+
+
+ปรับแต่ง (ไม่จำเป็น)
+แก้ไฟล์ Moon Sweepers\BepInEx\config\th.moonsweepers.thai.cfg (สร้างหลังเปิดเกมครั้งแรก)
+- SelectThaiAutomatically = true/false  ใช้ภาษาไทยเมื่อเกมตั้งภาษาเป็นอัตโนมัติ
+- FontFile = LeelawUI.ttf               ฟอนต์ไทยใน C:\Windows\Fonts (เช่น tahoma.ttf)
+- FitTextToBox = true/false             ย่อข้อความที่ยาวเกินกรอบ
+- MinTextScale = 0.6                    ย่อได้เล็กสุดกี่เท่าของขนาดเดิม
+- ExtraLineSpacing = 14                 ระยะห่างบรรทัดที่เพิ่มให้ข้อความไทย
+
+
+ถอนการติดตั้ง
+แบบอัตโนมัติ: ปิดเกม แล้วดับเบิลคลิก ถอนการติดตั้ง.bat
+- ลบ mod ภาษาไทย และไฟล์ตั้งค่าของ mod
+- ถามต่อว่าจะลบ BepInEx ด้วยไหม (ถ้ามี mod อื่นอยู่ จะบอกก่อน)
+- ไฟล์ที่ลบจะไปอยู่ในถังขยะ (Recycle Bin) กู้คืนได้
+แบบลบเอง: ลบโฟลเดอร์ Moon Sweepers\BepInEx\plugins\MoonSweepersThai
+(ถ้าตอนนั้นเกมเลือกภาษาไทยไว้ เกมจะกลับเป็นอังกฤษเอง)
+
+
+ถ้ามีปัญหา
+- ดูไฟล์ Moon Sweepers\BepInEx\LogOutput.log ต้องมีบรรทัด "Thai active (2380 entries, code=thai)"
+- ตัวหนังสือเป็นกล่องสี่เหลี่ยม: ฟอนต์ไทยหาไม่เจอ ตั้ง FontFile = tahoma.ttf
+- หลังเกมอัปเดต ข้อความใหม่ที่ยังไม่ได้แปลจะแสดงเป็นภาษาอังกฤษ
+
+
+ไฟล์สำหรับแก้คำแปล (โฟลเดอร์ source)
+- source\translation\th_*.tsv        คำแปล (เลขบรรทัด <TAB> ข้อความไทย)
+- source\translation\build_po.py     สร้าง thai.po ใหม่ (ต้องมี Python + pythainlp)
+- source\Plugin.cs, *.csproj         โค้ด mod
+  build: dotnet build -c Release
